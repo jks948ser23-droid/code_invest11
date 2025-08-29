@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Code Invest | نسخة مطوّرة فخمة (أزرق/ذهبي)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0e14;
+      --panel:#111624;
+      --blue:#1e5eff;
+      --blue-2:#0b2d74;
+      --gold:#f5c542;
+      --text:#f7f8fd;
+      --muted:#a7b1c2;
+      --radius:18px;
+      --shadow:0 14px 40px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Cairo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.9}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1200px;margin:auto;padding:0 20px}
+
+    /* ======= Navbar ======= */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(10,14,22,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:800;font-size:1.3rem;letter-spacing:.5px;background:linear-gradient(135deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .nav-links{display:flex;gap:16px}
+    .nav-links a{color:var(--muted);padding:10px 12px;border-radius:10px}
+    .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+    /* ======= Hero ======= */
+    header.hero{
+      background: radial-gradient(1200px 600px at 70% -10%, rgba(31,94,255,.35), transparent 60%),
+                  radial-gradient(900px 500px at 20% 120%, rgba(245,197,66,.18), transparent 50%),
+                  linear-gradient(135deg, #090c14, #0d1324 60%, #0a0f1f);
+      padding: 90px 0 80px;
+      text-align:center;
+    }
+    .hero h1{font-size:2.8rem;margin:0 0 12px}
+    .hero h1 .accent{color:var(--gold)}
+    .hero p{color:var(--muted);max-width:780px;margin:10px auto 28px}
+    .cta{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:800;background:linear-gradient(135deg,var(--blue),var(--gold));color:#0a0a0a;box-shadow:var(--shadow);transition:.25s}
+    .cta:hover{transform:translateY(-3px)}
+
+    /* ======= Sections ======= */
+    section{padding:80px 0}
+    h2.section-title{font-size:2rem;text-align:center;margin:0 0 32px;background:linear-gradient(135deg,var(--gold),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+    /* ======= Plans ======= */
+    .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+    .plan{background:linear-gradient(180deg,#0f1627,#0c1322);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);text-align:center;transition:.25s}
+    .plan:hover{transform:translateY(-6px)}
+    .plan h3{margin:0 0 8px;color:var(--gold)}
+    .price{font-size:2rem;font-weight:800;color:var(--text);margin:6px 0 12px}
+    .plan p{color:var(--muted);min-height:86px}
+    .plan .btn{display:inline-block;margin-top:10px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--gold));color:#0a0a0a;font-weight:800}
+
+    /* ======= Counters ======= */
+    .counters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+    .counter{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:24px;text-align:center}
+    .counter .num{font-size:2.2rem;font-weight:800;color:var(--gold)}
+    .counter .label{color:var(--muted)}
+
+    /* ======= Investment Banner ======= */
+    .investment{position:relative;border-top:1px solid rgba(255,255,255,.04);border-bottom:1px solid rgba(255,255,255,.04);}
+    /* ضع ملف الصورة باسم banner.jpg بجانب هذا الملف */
+    .investment .banner{background:
+        linear-gradient(180deg,rgba(14,14,14,.35),rgba(14,14,14,.75)),
+        url('banner.jpg') center/cover no-repeat fixed;
+      min-height:320px;display:flex;align-items:center;justify-content:center;padding:80px 20px}
+    .banner .content{max-width:900px;text-align:center}
+    .banner h2{color:#fff;margin-bottom:10px}
+    .banner p{color:#e9ecf6}
+
+    /* ======= Programming Section ======= */
+    .prog{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+    .card{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+    .prog-img{border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+
+    /* ======= Testimonials ======= */
+    .testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .quote{background:linear-gradient(180deg,#0d1220,#0a101c);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:20px}
+    .quote p{color:#dfe6fb}
+    .quote .name{margin-top:10px;color:var(--gold);font-weight:700}
+
+    /* ======= FAQ ======= */
+    .faq{max-width:900px;margin:auto}
+    .faq-item{background:var(--panel);border:1px solid rgba(255,255,255,.06);border-radius:14px;margin-bottom:12px;overflow:hidden}
+    .faq-q{width:100%;text-align:right;background:transparent;color:var(--text);border:none;padding:16px 18px;cursor:pointer;font-weight:700}
+    .faq-a{display:none;padding:0 18px 18px;color:var(--muted)}
+    .faq-item.active .faq-a{display:block}
+
+    /* ======= Contact ======= */
+    .contact{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .contact a{display:inline-block;min-width:240px;text-align:center;padding:14px 20px;border-radius:999px;font-weight:800;color:#0a0a0a;background:linear-gradient(135deg,var(--gold),var(--blue));box-shadow:var(--shadow);transition:.25s}
+    .contact a:hover{transform:translateY(-3px)}
+
+    /* ======= Footer ======= */
+    footer{padding:36px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,.06)}
+    .foot{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+    .foot .links{display:flex;gap:12px}
+    .foot .links a{color:var(--muted)}
+    .foot .links a:hover{color:var(--text)}
+
+    /* ======= Simple Reveal Animations (بديل AOS) ======= */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+    .reveal.show{opacity:1;transform:none}
+    [data-anim="fade-right"].reveal{transform:translateX(24px)}
+    [data-anim="fade-left"].reveal{transform:translateX(-24px)}
+    [data-anim="zoom-in"].reveal{transform:scale(.96)}
+
+    /* ======= Responsive ======= */
+    @media (max-width:900px){.prog{grid-template-columns:1fr;}.nav-links{display:none}}
+  </style>
+</head>
+<body>
+  <!-- ======= NAV ======= -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">CODE INVEST</div>
+      <div class="nav-links">
+        <a href="#plans">الخطط</a>
+        <a href="#counters">الأرقام</a>
+        <a href="#investment">الاستثمار</a>
+        <a href="#programming">البرمجة</a>
+        <a href="#testimonials">آراء</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======= HERO ======= -->
+  <header class="hero reveal" id="top" data-anim="zoom-in">
+    <div class="container">
+      <h1>استثمار <span class="accent">ملكي</span> بلمسة تقنية ذهبية ✨</h1>
+      <p>في <strong>Code Invest</strong> ندمج الخبرة المالية العميقة مع هندسة برمجية عصرية لنمنحك حلولاً ذكية في الفوركس والذهب والعملات الرقمية، إضافةً إلى تطوير مواقع وتطبيقات خاصة بمستوى شركات.</p>
+      <a class="cta" href="#contact">ابدأ استثمارك الآن</a>
+    </div>
+  </header>
+
+  <!-- ======= PLANS ======= -->
+  <section id="plans">
+    <div class="container">
+      <h2 class="section-title reveal" data-anim="zoom-in">خططنا الاستثمارية</h2>
+      <div class="plans">
+        <div class="plan reveal" data-anim="fade-up">
+          <h3>🔰 المبتدئ</h3>
+          <div class="price">100$</div>
+          <p>انطلاقة آمنة مع إشراف مبدئي واستراتيجيات أساسية لتتعرف على السوق دون تعقيد، وخطوات عملية لبناء ثقتك.</p>
+          <a class="btn" href="#contact">اختر الخطة</a>
+        </div>
+        <div class="plan reveal" data-anim="fade-up">
+          <h3>⚡ المتوسط</h3>
+          <div class="price">300$</div>
+          <p>أدوات تحليل متقدمة وإشارات تداول دقيقة للفوركس والعملات الرقمية، مع متابعة وتوصيات يومية لرفع العائد.</p>
+          <a class="btn" href="#contact">اختر الخطة</a>
+        </div>
+        <div class="plan reveal" data-anim="fade-up">
+          <h3>🚀 الخبير</h3>
+          <div class="price">600$</div>
+          <p>إدارة كاملة للمحفظة وتنويع احترافي بين الذهب والبيتكوين والفوركس، مبنية على خبرة تتجاوز 8 سنوات في الأسواق.</p>
+          <a class="btn" href="#contact">اختر الخطة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= COUNTERS ======= -->
+  <section id="counters">
+    <div class="container">
+      <h2 class="section-title reveal" data-anim="zoom-in">أرقام تهمّك</h2>
+      <div class="counters">
+        <div class="counter reveal" data-anim="fade-up"><div class="num" data-target="8">0</div><div class="label">سنوات خبرة استثمارية</div></div>
+        <div class="counter reveal" data-anim="fade-up"><div class="num" data-target="10">0</div><div class="label">سنوات خبرة برمجية</div></div>
+        <div class="counter reveal" data-anim="fade-up"><div class="num" data-target="20">0</div><div class="label">+ مشاريع خاصة ومنتجات</div></div>
+        <div class="counter reveal" data-anim="fade-up"><div class="num" data-target="95">0</div><div class="label">% معدل رضا العملاء</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= INVESTMENT (BANNER) ======= -->
+  <section id="investment" class="investment">
+    <div class="banner reveal" data-anim="fade-up">
+      <div class="content container">
+        <h2 class="section-title" style="-webkit-text-fill-color:#fff;">خبرتنا في الاستثمار</h2>
+        <p>خبرتنا تمتد في أسواق <strong>الفوركس</strong> عبر استراتيجيات دقيقة، وفي <strong>الذهب</strong> كملاذ آمن عند التقلبات، وكذلك <strong>البيتكوين والعملات الرقمية</strong> بقراءة واعية للدورات السوقية وإدارة مخاطر صارمة. نوفر لك شراكة مبنية على الثقة والمعرفة لنُحسّن أداء رأس المال بطرق ذكية ومتدرجة.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PROGRAMMING ======= -->
+  <section id="programming">
+    <div class="container prog">
+      <div class="card reveal" data-anim="fade-left">
+        <h2 class="section-title">خبرتنا في البرمجة</h2>
+        <p>نمتلك خبرة تتجاوز <strong>10 سنوات</strong> في بناء الأنظمة البرمجية باستخدام أحدث اللغات والأطر. نقدّم مواقع إلكترونية متجاوبة، تطبيقات موبايل مخصّصة، وأنظمة مؤتمتة لإدارة الاستثمار، إضافةً إلى حلول الذكاء الاصطناعي والتعلم الآلي. البرمجة بالنسبة لنا ليست كوداً فحسب؛ إنها وسيلة لصناعة قيمة حقيقية ترفع كفاءة عملك وتسرّع نموّك.</p>
+      </div>
+      <div class="prog-img reveal" data-anim="fade-right">
+        <!-- ضع نسخة من الصورة باسم banner.jpg أو عدّل المسار أدناه -->
+        <img src="banner.jpg" alt="Programming & Investment" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TESTIMONIALS ======= -->
+  <section id="testimonials">
+    <div class="container">
+      <h2 class="section-title reveal" data-anim="zoom-in">آراء عملائنا</h2>
+      <div class="testis">
+        <div class="quote reveal" data-anim="fade-up">
+          <p>«انضميت للخطة المتوسطة، والتحليل اليومي كان دقيق بشكل ممتاز. قدرت أزيد العائد بثقة.»</p>
+          <div class="name">— أحمد.س</div>
+        </div>
+        <div class="quote reveal" data-anim="fade-up">
+          <p>«صمموا إلنا موقع وتطبيق خاص بإدارة المحافظ. الأداء سريع والدعم فوري. تجربة برو!»</p>
+          <div class="name">— شركة نورا للتجارة</div>
+        </div>
+        <div class="quote reveal" data-anim="fade-up">
+          <p>«الخطة المتقدمة فعلاً محترفة، إدارة المخاطر واضحة والتنويع مدروس. أنصح بيهم.»</p>
+          <div class="name">— علي.م</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FAQ ======= -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="section-title reveal" data-anim="zoom-in">الأسئلة الشائعة</h2>
+      <div class="faq">
+        <div class="faq-item reveal" data-anim="fade-up">
+          <button class="faq-q">هل الاستثمار آمن؟ وكيف ندير المخاطر؟</button>
+          <div class="faq-a">نطبّق مبادئ مرنة لإدارة المخاطر: تحديد حجم الصفقة، حدود خسارة يومية، وتنويع بين الفوركس والذهب والعملات الرقمية لتقليل التقلّب.</div>
+        </div>
+        <div class="faq-item reveal" data-anim="fade-up">
+          <button class="faq-q">ماذا تتضمن كل خطة؟</button>
+          <div class="faq-a">المبتدئ: أساسيات وإشراف مبدئي. المتوسطة: أدوات تحليل وإشارات دقيقة. المتقدمة: إدارة محفظة وتنويع احترافي ودعم مباشر.</div>
+        </div>
+        <div class="faq-item reveal" data-anim="fade-up">
+          <button class="faq-q">هل تقدّمون برمجة حسب الطلب؟</button>
+          <div class="faq-a">نعم، نطوّر مواقع، تطبيقات موبايل، وأنظمة خاصة مؤتمتة، مع تكاملات دفع ولوحات تحكم مخصّصة.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section id="about">
+    <div class="container card reveal" data-anim="fade-up">
+      <h2 class="section-title">من نحن</h2>
+      <p>نحن فريق يجمع بين الخبرة الاستثمارية العميقة والمهارة البرمجية المتقدمة. لأكثر من <strong>8 سنوات</strong> قمنا بتطوير استراتيجيات استثمارية متوازنة، ولأكثر من <strong>10 سنوات</strong> بنينا حلولاً رقمية عالية الجودة لعملاء من قطاعات متعددة. رؤيتنا: أن نكون الجسر الذهبي بين التقنية والمال؛ نُبسّط المعقّد، ونحوّل الأفكار إلى منتجات تؤثر في السوق.</p>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT ======= -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title reveal" data-anim="zoom-in">تواصل معنا</h2>
+      <div class="contact reveal" data-anim="fade-up">
+        <a href="https://t.me/YourTelegramBot" target="_blank">🤖 بوت تليجرام</a>
+        <a href="https://discord.gg/Ca2NF5AQPS" target="_blank">🎧 سيرفر ديسكورد</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer>
+    <div class="container foot">
+      <div>© <span id="year"></span> Code Invest — جميع الحقوق محفوظة.</div>
+      <div class="links">
+        <a href="#plans">الخطط</a>
+        <a href="#investment">الاستثمار</a>
+        <a href="#programming">البرمجة</a>
+        <a href="#contact">تواصل</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ======= Reveal on scroll (بديل AOS) =======
+    const revealObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); revealObserver.unobserve(e.target); } });
+    },{threshold:.15});
+    document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+    // ======= Counters Animation =======
+    const counterObserver = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          const el = entry.target.querySelector('.num');
+          const target = +el.dataset.target;
+          let cur = 0;
+          const step = Math.max(1, Math.floor(target/80));
+          const timer = setInterval(()=>{
+            cur += step;
+            if(cur >= target){ cur = target; clearInterval(timer); }
+            el.textContent = cur + (target>=90?'%':'');
+          }, 20);
+          counterObserver.unobserve(entry.target);
+        }
+      })
+    }, { threshold:.5 });
+    document.querySelectorAll('.counter').forEach(c=>counterObserver.observe(c));
+
+    // ======= FAQ Accordion =======
+    document.querySelectorAll('.faq-q').forEach(btn=>{
+      btn.addEventListener('click',()=>{ btn.parentElement.classList.toggle('active'); });
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
